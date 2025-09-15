@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "603545060697",
+    "project_id": "gotogether-d1fe0",
+    "storage_bucket": "gotogether-d1fe0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:603545060697:android:91881ec34fbf193bc33848",
+        "android_client_info": {
+          "package_name": "com.example.gotogether"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "603545060697-4h9b126i9ercms8qe577ms63ml1fj88v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.gotogether",
+            "certificate_hash": "af0b3beab6bb34a7fa07f7e8e4eecc2e63ed29e1"
+          }
+        },
+        {
+          "client_id": "603545060697-n02oqjrvclkp4k5gep343m1l81rtq1tn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqvusdVMw3BpFeGRv4ZH8F25slC6AaH2s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "603545060697-n02oqjrvclkp4k5gep343m1l81rtq1tn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "603545060697-qsro7ia5bn19mglb76ndrj862lq83a1g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.gotogether"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
