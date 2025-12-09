@@ -30,7 +30,7 @@ class Animationloaders extends StatelessWidget {
           SizedBox(height: 20),
           Text(
             text,
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Colors.teal),
+            style: Theme.of(context).textTheme.headlineMedium,
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 20),

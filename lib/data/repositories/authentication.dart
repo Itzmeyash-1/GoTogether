@@ -22,19 +22,18 @@ class AuthenticationRepository extends GetxController{
   final auth=FirebaseAuth.instance;
 
 
-
   @override
   void onReady() {
     FlutterNativeSplash.remove();
     ScreenDirect();
   }
 
-  ScreenDirect(){
-    
+  Future<void> ScreenDirect() async{
+    try{
       if(FirebaseAuth.instance.currentUser!=null){
         if(FirebaseAuth.instance.currentUser!.emailVerified){
           final controller=Get.put(UserController());
-          controller.fetchUserDetails();
+          await controller.fetchUserDetails();
           Get.offAll(ScreenNavigator());
         }else{
           Get.to(EmailVerify());
@@ -43,6 +42,11 @@ class AuthenticationRepository extends GetxController{
       }else{
         Get.offAll(Loginpage());
       }
+    }catch(e){
+      Get.snackbar(e.toString(), '');
+      Get.offAll(Loginpage());
+    }
+
 
 
 

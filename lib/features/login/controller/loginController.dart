@@ -26,7 +26,7 @@ class LoginConroller extends GetxController{
   }
   Future<void> login() async{
     try{
-      FullScreenLoaders.openLoadingDailog("Wait a moment!!", 'assets/images/Loading.json');
+      FullScreenLoaders.openLoadingDailog("", 'assets/images/Loading.json');
 
       //checking network connection
 

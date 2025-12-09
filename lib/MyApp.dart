@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:gotogether/bindings/bindings.dart';
 
 import 'package:gotogether/utils/theme/customtheme.dart';
@@ -9,7 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: "yourPA",
+      title: "Go Together",
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.system,
       theme: CustomTheme.lightTheme,

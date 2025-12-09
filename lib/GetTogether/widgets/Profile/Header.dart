@@ -27,7 +27,7 @@ class ProfileHeader extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              "Yash",
+              "profile name",
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
                 fontWeight: FontWeight.bold,
               ),

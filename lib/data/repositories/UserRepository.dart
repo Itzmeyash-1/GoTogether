@@ -28,7 +28,7 @@ class userRepository extends GetxController{
       if(data.exists){
         return UserModel.fromSnapshot(data);
       }else{
-        Loaders.warningSnackBar(title: "Sorryy!! no data found");
+      //  Loaders.warningSnackBar(title: "Sorryy!! no data found");
         return UserModel.empty();
       }
 

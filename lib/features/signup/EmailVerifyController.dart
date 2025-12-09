@@ -54,7 +54,7 @@ class VerifyEmailController extends GetxController {
             text: 'Congratulations your mail is verified',
             animation: 'assets/images/Success.json',
             showaction: true,
-            actiontext: "Continue",
+            actiontext: "Continue-->",
             onaction: () {
               AuthenticationRepository.instance.ScreenDirect();
             },

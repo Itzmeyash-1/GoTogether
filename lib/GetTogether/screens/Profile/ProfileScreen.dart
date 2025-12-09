@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gotogether/GetTogether/widgets/Profile/Header.dart';
 import 'package:gotogether/common/shapes/curvedEdged.dart';
+import 'package:gotogether/data/repositories/authentication.dart';
 import 'package:gotogether/features/login/loginpage.dart';
 import 'package:gotogether/utils/Helper.dart';
 
@@ -110,7 +111,12 @@ class ProfileScreen extends StatelessWidget {
                   textConfirm: "Yes",
                   textCancel: "No",
                   onCancel: ()=>Get.back(),
-                  onConfirm: ()=>Get.offAll(Loginpage()),
+                  onConfirm: () {
+                    AuthenticationRepository.instance.signout();
+                    Get.offAll(Loginpage());
+
+
+                  }
 
                 );
 

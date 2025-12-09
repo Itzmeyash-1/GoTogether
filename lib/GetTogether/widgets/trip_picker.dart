@@ -5,6 +5,7 @@ import '../../utils/Helper.dart';
 import 'package:get/get.dart';
 
 import '../controllers/LottiefieldController.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 
 class TripPicker extends StatelessWidget {
   const TripPicker({super.key});
@@ -12,6 +13,13 @@ class TripPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(LottieFieldController());
+    final hintStyle = TextStyle(
+      color: !Helper.isdark(context)
+          ? Colors.black.withOpacity(0.6)
+          : Colors.white.withOpacity(0.6),
+      fontSize: 16,
+    );
+
     return Container(
 
         decoration: BoxDecoration(
@@ -32,7 +40,7 @@ class TripPicker extends StatelessWidget {
                     width: 40,
                     height: 40,
                     fit: BoxFit.contain,
-                    animate: controller.dropHasFocus.value,
+                    animate: controller.pickupHasFocus.value,
                     repeat: true,
                   ),
                   ),),
@@ -45,7 +53,7 @@ class TripPicker extends StatelessWidget {
                     width: 40,
                     height: 40,
                     fit: BoxFit.contain,
-                    animate: controller.pickupHasFocus.value,
+                    animate: controller.dropHasFocus.value,
                     repeat: true,
                   ),
                   ),),
@@ -54,35 +62,89 @@ class TripPicker extends StatelessWidget {
             Expanded(
               child: Column(
                 children: [
-                  TextFormField(
-                    focusNode: controller.dropFocus,
-                    decoration: InputDecoration(
-                        hintText: "Pickup Location",
-                        hintStyle:TextStyle(
-                          color: !Helper.isdark(context)?Colors.black.withOpacity(0.6):Colors.white.withOpacity(0.6), // 40% visible
-                          fontSize: 16, // optional
+                  TypeAheadField(
+                    controller: controller.pickupTextController,
+                    focusNode: controller.pickFocus,
+                    suggestionsCallback: (pattern) async {
+                      return await controller.fetchSuggestions(pattern);
+                    },
+                    itemBuilder: (context, suggestion) {
+                      return ListTile(
+                        title: Text(suggestion),
+                      );
+                    },
+                    onSelected: (suggestion) { // Note: parameter name is onSelected
+                      controller.pickupTextController.text = suggestion;
+                      controller.pickuploc.value = suggestion;
+                      controller.checkAndNavigate();
+                    },
+                    builder: (context, controller, focusNode) {
+                      return TextField(
+                        controller: controller,
+                        focusNode: focusNode,
+                        decoration: InputDecoration(
+                          hintText: "Pickup Location",
+                          hintStyle: hintStyle,
+                          border: InputBorder.none,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
                         ),
-                        border: InputBorder.none
-
-                    ),
+                      );
+                    },
+                    emptyBuilder: (context) {
+                      if (controller.pickupTextController.text.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+                      return const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Text("No data found"),
+                      );
+                    },
                   ),
                   Obx(()=>Divider(
                     thickness:1,
                     height:15,
-                    color: controller.dropHasFocus.value?Colors.green:Colors.red,
+                    color: controller.pickupHasFocus.value?Colors.green:Colors.red,
                     endIndent: 8,
                     indent: 8,
                   )),
-                  TextFormField(
-                    focusNode: controller.pickFocus,
-                    decoration: InputDecoration(
-                        hintText: "Destination Location",
-                        border: InputBorder.none,
-                        hintStyle:TextStyle(
-                        color: !Helper.isdark(context)?Colors.black.withOpacity(0.6):Colors.white.withOpacity(0.6), // 40% visible
-                        fontSize: 16, // optional
-                      ),
-                    ),),
+                  TypeAheadField<String>(
+                    controller: controller.dropTextController,
+                    focusNode: controller.dropFocus,
+                    suggestionsCallback: (pattern) async {
+                      return await controller.fetchSuggestions(pattern);
+                    },
+                    itemBuilder: (context, suggestion) {
+                      return ListTile(
+                        title: Text(suggestion),
+                      );
+                    },
+                    onSelected: (suggestion) { // Note: parameter name is onSelected
+                      controller.dropTextController.text = suggestion;
+                      controller.drop.value = suggestion;
+                      controller.checkAndNavigate();
+                    },
+                    builder: (context, controller, focusNode) {
+                      return TextField(
+                        controller: controller,
+                        focusNode: focusNode,
+                        decoration: InputDecoration(
+                          hintText: "Destination Location",
+                          hintStyle: hintStyle,
+                          border: InputBorder.none,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                        ),
+                      );
+                    },
+                    emptyBuilder: (context) {
+                      if (controller.dropTextController.text.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+                      return const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Text("No data found"),
+                      );
+                    },
+                  ),
                 ],
               ),
             )
